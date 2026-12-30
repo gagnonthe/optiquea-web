@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Optiquea — tracés d'optique géométrique</title>
+<meta name="description" content="Entraînement aux constructions de rayons sur lentilles minces : trace les rayons toi-même, niveau par niveau.">
+<meta name="theme-color" content="#faf5e6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Optiquea">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="backBtn" class="ghost-btn hidden" type="button">‹ Niveaux</button>
+  <h1 id="pageTitle">Optiquea</h1>
+  <div class="topbar-right">
+    <span id="totalStars" class="total-stars" title="Étoiles obtenues"></span>
+    <button id="resetBtn" class="ghost-btn" type="button">Réinitialiser</button>
+  </div>
+</header>
+
+<main>
+  <!-- Écran d'accueil : liste des niveaux par chapitre -->
+  <section id="homeView">
+    <div class="intro card">
+      <p><strong>Trace les rayons toi-même, comme en Euclidea.</strong></p>
+      <p class="muted">Convention du cours : distances algébriques, OA &lt; 0 pour un objet réel, f' &gt; 0 pour une convergente.</p>
+    </div>
+    <div id="chapterList"></div>
+    <p class="install-hint muted">Pour installer l'app : bouton Partager de Safari, puis « Sur l'écran d'accueil ». Elle fonctionne ensuite hors-ligne.</p>
+  </section>
+
+  <!-- Écran d'un niveau -->
+  <section id="levelView" class="hidden">
+    <div class="level-header card">
+      <p id="statement"></p>
+      <p id="dataLine" class="data-line"></p>
+      <p id="objective" class="objective"></p>
+      <p id="reflex" class="reflex muted"></p>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel"></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="scene"></canvas>
+    </div>
+
+    <div class="tools card">
+      <div class="segmented" role="group" aria-label="Style de trait">
+        <button id="solidBtn" type="button" class="seg-btn active">Trait plein</button>
+        <button id="dashedBtn" type="button" class="seg-btn">Pointillés</button>
+      </div>
+      <div class="tool-row">
+        <button id="undoBtn" type="button">Annuler</button>
+        <button id="clearBtn" type="button">Effacer</button>
+        <button id="hintBtn" type="button">Indice</button>
+        <span class="spacer"></span>
+        <button id="restartBtn" type="button" class="danger">Recommencer</button>
+      </div>
+      <p class="muted small">Pars d'un point entouré et tire le rayon dans le sens de propagation de la lumière.</p>
+    </div>
+
+    <p id="message" class="message hidden" role="status"></p>
+
+    <div id="conclusionSection" class="card hidden">
+      <h2>Construction terminée. À toi de conclure :</h2>
+      <div id="conclusionQuestions"></div>
+      <button id="validateBtn" type="button" class="primary" disabled>Valider la conclusion</button>
+    </div>
+
+    <div id="successSection" class="card hidden">
+      <div id="successStars" class="success-stars"></div>
+      <p class="success-text">Niveau validé : construction et conclusion justes.</p>
+      <div class="success-actions">
+        <button id="successBackBtn" type="button">Retour aux niveaux</button>
+        <button id="successNextBtn" type="button" class="primary">Niveau suivant</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
